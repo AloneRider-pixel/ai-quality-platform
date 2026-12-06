@@ -6,7 +6,7 @@
 
 Reusable test-engineering platform for API, integration, contract, deterministic LLM-quality, and performance validation.
 
-> Scope: AI-assisted build. The pytest API/integration/LLM-quality suites run in CI on every push; the Locust and Playwright suites are exploratory scaffolding the author can discuss conceptually, not experienced skill.
+> Scope: AI-assisted build. The pytest API/integration/LLM-quality suites run in CI on every push; Playwright browser tests and Locust load scenarios are used in this project (project-level use, not professional experience).
 
 ## What it demonstrates
 
