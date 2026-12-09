@@ -4,8 +4,7 @@ Tests CRUD operations, validation, error handling, and pagination.
 """
 import pytest
 from framework.base_test import BaseAPITest
-from framework.assertions import assert_status_code, assert_json_schema, assert_pagination
-from framework.data_factories import OrderFactory, UserAuthFactory
+from framework.assertions import assert_status_code
 
 
 @pytest.mark.api

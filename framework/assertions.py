@@ -2,7 +2,7 @@
 Custom assertion helpers for API and LLM testing.
 """
 import re
-from typing import Any, Dict, List, Optional
+from typing import Dict, List
 
 
 def assert_status_code(response, expected: int, message: str = None):

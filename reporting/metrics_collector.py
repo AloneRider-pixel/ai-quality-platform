@@ -3,7 +3,6 @@ Metrics Collector - Collects test metrics and exposes them for Grafana.
 Tracks test pass rates, latency, coverage, and quality scores.
 """
 import json
-import time
 from dataclasses import dataclass, field, asdict
 from datetime import datetime
 from pathlib import Path

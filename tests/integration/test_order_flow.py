@@ -4,8 +4,6 @@ Tests the complete flow from order creation through payment and fulfillment.
 """
 import pytest
 from framework.base_test import BaseIntegrationTest
-from framework.api_client import APIClient
-from framework.data_factories import OrderFactory, CustomerFactory, ProductFactory
 
 
 @pytest.mark.integration
@@ -34,7 +32,6 @@ class TestOrderWorkflow(BaseIntegrationTest):
             client.set_auth_token(token)
             
             # Step 2: Create order
-            order_data = OrderFactory.create(customer_id="lifecycle@test.com")
             create_resp = client.post("/api/v1/orders", json={
                 "customer_id": "lifecycle@test.com",
                 "product_id": "PROD-001",

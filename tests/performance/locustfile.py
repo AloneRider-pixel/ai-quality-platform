@@ -3,7 +3,7 @@ Load Tests - Locust-based performance testing.
 Tests API performance under concurrent load.
 """
 import random
-from locust import HttpUser, task, between, events
+from locust import HttpUser, task, between
 
 
 class ECommerceLoadTest(HttpUser):
