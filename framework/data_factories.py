@@ -3,9 +3,8 @@ Test data factories using Faker and factory-boy.
 Generates realistic test data for API and integration tests.
 """
 import random
-import string
-from datetime import datetime, timedelta
-from typing import Dict, List, Optional
+from datetime import datetime
+from typing import Dict, List
 
 from faker import Faker
 
