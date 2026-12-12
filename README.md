@@ -8,6 +8,22 @@ Reusable test-engineering platform for API, integration, contract, deterministic
 
 > Scope: AI-assisted build. The pytest API/integration/LLM-quality suites run in CI on every push; Playwright browser tests and Locust load scenarios are used in this project (project-level use, not professional experience).
 
+## What runs on every push
+
+The CI workflow runs these jobs against a mock API, so nothing needs a key or a live provider:
+
+| Job in CI | What it does | Suite size in the repo |
+|---|---|---|
+| Quality gate | lint, type and structure checks across the framework | - |
+| API tests | request and response behaviour across the documented endpoints | 22 test functions in `tests/api/` |
+| Integration tests | multi-service paths against the mock API | 3 in `tests/integration/` |
+| Contract tests | schema contracts between client and service | 8 in `tests/contract/` |
+| LLM quality regression | deterministic fixtures only, no live model call | 19 in `tests/llm/` |
+| Browser E2E (local) | Playwright against the locally started app | run in CI |
+| Load tests | Locust scenarios against the local app | run in CI |
+
+The last run on the head of `main` passed every one of those jobs; the read-only live-demo smoke job is skipped on main by design. Suite sizes are test functions counted in the repository, not pass counts - the pass record is the CI run itself.
+
 ## What it demonstrates
 
 - Shared clients, fixtures, assertions, and data factories.
