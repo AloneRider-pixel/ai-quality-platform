@@ -14,7 +14,7 @@ jsonschema==4.26.0
 respx==0.23.1
 
 # AI/LLM Testing
-openai==3.39.0
+openai==3.74.1
 langchain==1.5.2
 sentence-transformers==6.3.0
 
