@@ -44,8 +44,23 @@ def targets_root() -> Path:
     return Path(os.environ.get("E2E_TARGETS_DIR", REPO_ROOT / ".e2e-targets"))
 
 
+def vendored_path(spec: TargetSpec) -> Path | None:
+    """A copy of the target committed inside this repo, if one exists.
+
+    Learning Path Lab is vendored under tests/e2e/vendor/lpl so the E2E suite
+    does not need a network clone of another repository to run. The copy is
+    pinned in tests/e2e/vendor/lpl/PROVENANCE.md; targets.lock.json keeps the
+    source SHA for re-syncing.
+    """
+    path = Path(__file__).with_name("vendor") / spec.name
+    return path if (path / "learninglab").is_dir() else None
+
+
 def ensure_checkout(spec: TargetSpec) -> Path:
     """Return the pinned checkout for a target, cloning it if necessary."""
+    vendored = vendored_path(spec)
+    if vendored is not None:
+        return vendored
     path = targets_root() / spec.name
     if not (path / ".git").exists():
         path.parent.mkdir(parents=True, exist_ok=True)
