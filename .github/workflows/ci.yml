@@ -177,12 +177,9 @@ jobs:
           repository: AloneRider-pixel/fraud-detection-engine
           ref: f7c22db3b38ea4b4b9aea89c478a0602146e1328
           path: .e2e-targets/fraud
-      - name: Check out learning-path-lab (pinned)
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          repository: AloneRider-pixel/learning-path-lab-yottaflex
-          ref: fa06ae0b6e70a4899f51940b7251e678063eb550
-          path: .e2e-targets/lpl
+      # learning-path-lab is vendored under tests/e2e/vendor/lpl instead of
+      # checked out here, so this suite has no cross-repo dependency. The
+      # vendored copy is pinned in tests/e2e/vendor/lpl/PROVENANCE.md.
       - name: Check out stocksense-ai (pinned)
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
